@@ -1,6 +1,12 @@
 # Shopper Risk Rule Backtester (BNPL Pay-in-4)
 
-A deterministic **SQL + Python BNPL Fraud Rule Backtester & Automated Excel Decision Report Generator** built for Shopper Risk Operations teams. Using versioned, strictly past-only SQLite rule queries (`CTE`s, window functions, and temporal self-joins), the pipeline audits a production BNPL fraud rule stack out-of-time, quantifies **Leave-One-Out Marginal Dollar Lift**, runs **shadow-mode parameter sensitivity sweeps**, classifies rules into `KEEP` / `TUNE` / `RETIRE`, and outputs an executive-ready 5-sheet Excel audit workbook (`reports/shopper_risk_rule_audit.xlsx`).
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![SQLite SQL](https://img.shields.io/badge/SQL-SQLite-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Excel openpyxl](https://img.shields.io/badge/Excel-openpyxl-217346)](reports/shopper_risk_rule_audit.xlsx)
+[![pytest 8/8 passing](https://img.shields.io/badge/pytest-8%2F8%20passing-2EA043?logo=pytest&logoColor=white)](tests/)
+[![Deterministic SEED=42](https://img.shields.io/badge/Deterministic-SEED%3D42-6E40C9)](reports/metrics.json)
+
+A deterministic **SQL + Python BNPL Fraud Rule Backtester & Automated Excel Decision Report Generator** built for Shopper Risk Operations teams. Using versioned, strictly past-only SQLite rule queries (`CTE`s, window functions, and temporal self-joins), the pipeline audits a production BNPL fraud rule stack out-of-time, quantifies **Leave-One-Out Marginal Dollar Lift**, runs **shadow-mode parameter sensitivity sweeps**, classifies rules into `KEEP` / `TUNE` / `RETIRE`, and outputs an executive-ready 5-sheet Excel audit workbook ([reports/shopper_risk_rule_audit.xlsx](reports/shopper_risk_rule_audit.xlsx)).
 
 ---
 
@@ -57,7 +63,7 @@ All 6 rules live in [`src/shopper_risk_backtester/sql/`](src/shopper_risk_backte
 
 ## Rule Scorecard (OOT Days 46–75)
 
-Matches `reports/metrics.json` exactly:
+Matches [reports/metrics.json](reports/metrics.json) exactly:
 
 | Rule ID | Rule Name | Hits | Hit Rate | Precision | Recall | FPD Recall | FD Rate | CB Saved ($) | FD Cost ($) | Net Value ($) | Action |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
@@ -95,7 +101,9 @@ Shadow sweeps evaluate candidate parameter values without altering live producti
 
 ---
 
-## Automated Excel Decision Report Tour (`reports/shopper_risk_rule_audit.xlsx`)
+## Automated Excel Decision Report Tour
+
+Download or inspect the generated 5-sheet workbook directly: **[reports/shopper_risk_rule_audit.xlsx](reports/shopper_risk_rule_audit.xlsx)**
 
 Generated automatically with `openpyxl`, formatted for direct review by Fraud Operations leadership:
 
@@ -149,10 +157,36 @@ shopper-risk-rule-backtester/
 
 Zero binary database dependencies — runs entirely on Python stdlib `sqlite3` plus `numpy`, `pandas`, `matplotlib`, and `openpyxl`.
 
-```powershell
-# 1. Run the deterministic end-to-end backtest & report generator (SEED=42)
+```bash
+# 1. Clone the repository
+git clone https://github.com/trickstertrick/shopper-risk-rule-backtester.git
+cd shopper-risk-rule-backtester
+
+# 2. Install package and test dependencies
+pip install -e ".[dev]"
+
+# 3. Run the deterministic end-to-end backtest & report generator (SEED=42)
 python run_pipeline.py
 
-# 2. Execute the full verification test suite (determinism, zero SQL leakage, economics, Excel QA)
+# 4. Execute the full verification test suite (determinism, zero SQL leakage, economics, Excel QA)
 pytest -v
 ```
+
+---
+
+## BNPL Fraud & Shopper Risk Portfolio Suite
+
+Part of a 3-project end-to-end BNPL Fraud & Shopper Risk engineering portfolio:
+
+| Repository | Focus Area |
+| :--- | :--- |
+| **[`bnpl-fraud-triage-engine`](https://github.com/trickstertrick/bnpl-fraud-triage-engine)** | Real-Time BNPL Fraud Scoring, Cost-Sensitive Thresholding & Triage Queue Optimization |
+| **[`bnpl-ato-graph-detector`](https://github.com/trickstertrick/bnpl-ato-graph-detector)** | Account Takeover (ATO) & Fraud Ring Detection via Entity-Resolution Graphs |
+| **[`shopper-risk-rule-backtester`](https://github.com/trickstertrick/shopper-risk-rule-backtester)** *(this repo)* | SQL Rule Backtesting, Leave-One-Out Marginal Lift & Automated Excel Audit Report |
+
+---
+
+## Author
+
+**Yusuf Ercan** — B.S. Statistics, Yıldız Technical University  
+GitHub: [https://github.com/trickstertrick](https://github.com/trickstertrick)
